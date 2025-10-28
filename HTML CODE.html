@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Student Registration Form</title>
+
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+        background-color: rgba(255, 61, 171, 0.349);
+      }
+      .container { max-width: 600px; margin: 0 auto; }
+      h1, h2, h3 { text-align: center; }
+      label { display: inline-block; width: 120px; margin-right: 10px; }
+      input, select { width: calc(100% - 140px); margin-bottom: 10px; padding: 5px; }
+      .hint { color: blue; font-size: 13px; }
+      .error { color: red; font-size: 13px; }
+      .valid { color: green; font-size: 13px; }
+    </style>
+  </head>
+
+  <body>
+    <div style="text-align: center;">
+      <h1 style="background-color: #cc1ea0e6; display: inline-block; padding: 10px 20px; border-radius: 10px;">
+        BLOOM COLLEGE</h1>
+      <p><h2>Student Registration Form</h2></p>
+    </div>
+
+    <!-- Student Biodata -->
+    <div style="text-align: center;"> 
+      <p><h3>STUDENT BIODATA</h3></p>
+    </div>
+
+<div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label for="studentImage" class="col-form-label">Student Image:</label>
+      </div>
+      <div class="col-7">
+        <input type="file" id="studentImage" class="form-control">
+      </div>
+      <div class="col-auto">
+        <span class="form-text">Less than 5MB</span>
+      </div>
+    </div>
+
+
+    <!-- Student Name -->
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label class="col-form-label">Student Name:</label>
+      </div>
+      <div class="col-7">
+        <input type="text" class="form-control" placeholder="Full Name"
+               onchange="toUpperCaseText(this)"
+               onfocus="highlightField(this)"
+               onblur="removeHighlight(this)">
+      </div>
+    </div>
+
+    <!-- Father's Name -->
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label class="col-form-label">Father's Name:</label>
+      </div>
+      <div class="col-7">
+        <input type="text" class="form-control" placeholder="Father Full Name"
+               onchange="toUpperCaseText(this)"
+               onfocus="highlightField(this)"
+               onblur="removeHighlight(this)">
+      </div>
+    </div>
+
+    <!-- Mother's Name -->
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label class="col-form-label">Mother's Name:</label>
+      </div>
+      <div class="col-7">
+        <input type="text" class="form-control" placeholder="Mother Full Name"
+               onchange="toUpperCaseText(this)"
+               onfocus="highlightField(this)"
+               onblur="removeHighlight(this)">
+      </div>
+    </div>
+
+<!-- Gender -->
+    <label>Gender:</label>
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="radio" name="gender" id="male" value="Male">
+      <label class="form-check-label" for="male">Male</label>
+    </div>
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="radio" name="gender" id="female" value="Female">
+      <label class="form-check-label" for="female">Female</label>
+    </div>
+
+    <!-- DOB -->
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label class="col-form-label">Date of Birth:</label>
+      </div>
+      <div class="col-7">
+        <input type="date" class="form-control"onfocus="highlightField(this)"
+                 onblur="removeHighlight(this)" >
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="row g-3 align-items-center mb-2">
+      <div class="col-auto">
+        <label class="col-form-label">Email:</label>
+      </div>
+      <div class="col-7">
+        <input type="email" id="email" class="form-control" placeholder="name@example.com"
+               onfocus="showEmailHint()"
+               onblur="validateEmail()">
+        <small id="emailHint"></small>
+      </div>
+    </div>
+
+
+ <!-- Level -->
+    <label>Level:</label>
+    <select class="form-select mb-2">
+      <option selected>Open this select level</option>
+      <option value="Diploma">Diploma</option>
+      <option value="Degree">Degree</option>
+      <option value="Master">Master</option>
+      <option value="PhD">PhD</option>
+    </select>
+
+    <!-- Course -->
+    <label>Course:</label>
+    <select class="form-select mb-2">
+      <option selected>Open this to select course</option>
+      <option>Information Technology</option>
+      <option>Engineering</option>
+      <option>Education</option>
+      <option>Language</option>
+      <option>Account</option>
+      <option>Business</option>
+      <option>Medic</option>
+    </select>
+
+    <!-- Phone -->
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label class="col-form-label">Phone Number:</label>
+      </div>
+      <div class="col-7">
+        <input type="text" class="form-control" placeholder="exp: 011-2234545" onfocus="highlightField(this)"
+                 onblur="removeHighlight(this)">
+      </div>
+    </div>
+
+    <!-- Address -->
+    <div style="text-align: center;"> 
+      <p><h3>ADDRESS</h3></p>
+    </div>
+
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label class="col-form-label">State:</label>
+      </div>
+      <div class="col-7">
+        <input type="text" class="form-control" placeholder="exp: SARAWAK" onfocus="highlightField(this)"
+                 onblur="removeHighlight(this)">
+      </div>
+    </div>
+
+    <div class="row g-3 align-items-center">
+      <div class="col-auto">
+        <label class="col-form-label">City:</label>
+      </div>
+      <div class="col-7">
+        <input type="text" class="form-control" placeholder="exp: KUCHING" onfocus="highlightField(this)"
+                 onblur="removeHighlight(this)">
+      </div>
+    </div>
+
+    <div class="row g-3 align-items-center mb-4">
+      <div class="col-auto">
+        <label class="col-form-label">Postcode:</label>
+      </div>
+      <div class="col-7">
+        <input type="text" class="form-control" placeholder="exp: 93050" onfocus="highlightField(this)"
+                 onblur="removeHighlight(this)">
+      </div>
+    </div>
+
+    <!-- Register Button -->
+    <div style="text-align: center;"> 
+      <button type="button" class="btn btn-success" id="registerBtn">Register</button>
+      <button type="reset" class="btn btn-outline-danger">Reset</button>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-4">
+          <h4 class="text-success mb-3">Registration Successful!</h4>
+          <p>Your student details have been saved successfully!</p>
+          <button type="button" class="btn btn-primary mt-2" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript -->
+    <script>
+      // (i) onFocus (tunjuk hint email)
+      function showEmailHint() {
+        const hint = document.getElementById("emailHint");
+        hint.textContent = "Please enter a valid email (exp: name@example.com)";
+        hint.className = "hint";
+      }
+
+      // (ii) onBlur (semak format email valid atau tidak)
+      function validateEmail() {
+        const emailInput = document.getElementById("email");
+        const hint = document.getElementById("emailHint");
+        const emailValue = emailInput.value.trim();
+
+        // Corak asas untuk email (regex)
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (emailValue === "") {
+          hint.textContent = "Email cannot be empty!";
+          hint.className = "error";
+        } 
+        else if (!emailPattern.test(emailValue)) {
+          hint.textContent = "❌ Invalid email format!";
+          hint.className = "error";
+        } 
+        else {
+          hint.textContent = "✅ Valid email address!";
+          hint.className = "valid";
+        }
+      }
+
+      // (iii) onBlur
+      function removeHighlight(element) {
+        element.style.backgroundColor = "white";
+      }
+
+      // (iv) onFocus 
+      function highlightField(element) {
+        element.style.backgroundColor = "lightyellow";
+      }
+
+      // (v) onChange 
+      function toUpperCaseText(element) {
+        element.value = element.value.toUpperCase();
+      }
+
+      // (vi) Register button
+      document.getElementById("registerBtn").addEventListener("click", function() {
+        const modal = new bootstrap.Modal(document.getElementById("successModal"));
+        modal.show();
+      });
+    </script>
+  </body>
+</html>
